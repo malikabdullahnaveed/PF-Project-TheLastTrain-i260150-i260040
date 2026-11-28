@@ -69,7 +69,13 @@ bool loadBuildingMap(
         if (strlen(entityLine) <= 56)
             return false;
         for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++)
-            horizontalConn[floor][r] = line[20 + (r * 12)];
+{
+    char c = line[20 + (r * 12)];
+    if (c == CONN_DOOR || c == CONN_WINDOW || c == CONN_LOCKED_DOOR || c == CONN_SOLID_WALL)
+        horizontalConn[floor][r] = c;
+    else
+        horizontalConn[floor][r] = CONN_NONE;
+}
         for (int r = 0; r < ROOMS_PER_FLOOR; r++)
         {
             int start = 9 + (r * 12);
