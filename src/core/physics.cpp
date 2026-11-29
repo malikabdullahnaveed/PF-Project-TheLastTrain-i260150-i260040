@@ -227,7 +227,7 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY],
 
     return true;
 }
-// function 6th
+// function 7th
 // Removes an item from the inventory
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY],
                 int& inventoryCount, char itemSymbol)
