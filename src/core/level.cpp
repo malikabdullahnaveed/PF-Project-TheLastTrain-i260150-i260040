@@ -20,7 +20,7 @@ static bool isEntitySymbol(char c)
 
 bool loadBuildingMap(
     const char* filename,
-    char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
+    char horizontalConn [NUM_FLOORS][ROOMS_PER_FLOOR - 1],
     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
@@ -208,7 +208,7 @@ bool loadInitialState(
 
 bool validateStartingRoom(
     int startFloor, int startRoom,
-    const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
+    const char [NUM_FLOORS][ROOMS_PER_FLOOR - 1])
 {
     if (startFloor < 1 || startFloor > NUM_FLOORS)
         return false;

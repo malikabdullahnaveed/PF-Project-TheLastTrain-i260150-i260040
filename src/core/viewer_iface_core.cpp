@@ -51,10 +51,10 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
     cout << "]" << endl;
 
     // Time bar: one # for every 5 points
-    cout << "Time     : " << time << "/100  [";
+    cout << "Time     : " << time << "/"<< MAX_TIME<< "  [";
     for (int i = 0; i < 20; i++)
     {
-        if (i < time / 5)
+        if (i < time*20 / MAX_TIME)
         {
             cout << "#";
         }

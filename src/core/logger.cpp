@@ -1,4 +1,3 @@
-
 #include "../../include/logger.h"
 #include "../../include/util.h"
 #include"../../include/level.h"
@@ -138,27 +137,81 @@ void writeGameSummaryReport(
 
     if (!file) return;
 
+    // names of the objectives ( same order as the OBJ_ numbers )
+    const char* names[NUM_OBJECTIVES] =
+    {
+        "Master Key collected",
+        "Clue digit 4 found",
+        "Clue digit 2 found",
+        "Clue digit 7 found",
+        "Cabinet unlocked",
+        "Train Key acquired",
+        "Fuse collected",
+        "Fuse installed",
+        "Lift Pass collected",
+        "Lift 2 active",
+        "Passenger rescued",
+        "Cat Carrier collected",
+        "Cat secured",
+        "Train prepared",
+        "Mission won",
+        "Mission failed"
+    };
+
+    // points given by each objective ( 0 if it gives no points )
+    int points[NUM_OBJECTIVES] =
+    {
+        SCORE_KEY_COLLECT, SCORE_CLUE_FOUND, SCORE_CLUE_FOUND, SCORE_CLUE_FOUND,
+        SCORE_CABINET_UNLOCK, SCORE_TRAIN_KEY, 0, SCORE_INSTALL_FUSE,
+        SCORE_LIFT_PASS, 0, SCORE_RESCUE_PASSENGER, 0,
+        SCORE_SECURE_CAT, SCORE_PREPARE_TRAIN, SCORE_MISSION_VICTORY, 0
+    };
+
     file << "THE LAST TRAIN - GAME SUMMARY" << endl;
+
+    if (victory)
+        file << "Result: VICTORY" << endl;
+    else
+        file << "Result: DEFEAT" << endl;
+
     file << "Final Score: " << score << endl;
     file << "Remaining Energy: " << remainingEnergy << endl;
     file << "Remaining Time: " << remainingTime << endl;
 
     file << endl << "Objectives:" << endl;
 
+    int completed = 0;
+    int pointsEarned = 0;
+
     for (int i = 0; i < NUM_OBJECTIVES; i++)
     {
-        file << "Objective " << i + 1 << ": ";
-
         if (objectives[i])
-            file << "Completed" << endl;
+        {
+            file << "[X] " << names[i];
+            if (points[i] > 0)
+                file << " (+" << points[i] << ")";
+            file << endl;
+
+            completed++;
+            pointsEarned = pointsEarned + points[i];
+        }
         else
-            file << "Not Completed" << endl;
+        {
+            file << "[ ] " << names[i] << endl;
+        }
     }
 
-    if (victory)
-        file << "Result: VICTORY" << endl;
+    // session audit, the points must match the final score
+    file << endl << "Session Audit:" << endl;
+    file << "Objectives completed: " << completed << " of " << NUM_OBJECTIVES << endl;
+    file << "Points from objectives: " << pointsEarned << endl;
+    file << "Energy used: " << INITIAL_ENERGY - remainingEnergy << endl;
+    file << "Time used: " << INITIAL_TIME - remainingTime << endl;
+
+    if (pointsEarned == score)
+        file << "Score check: OK" << endl;
     else
-        file << "Result: DEFEAT" << endl;
+        file << "Score check: MISMATCH" << endl;
 
     file.close();
 }
